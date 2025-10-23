@@ -20,21 +20,22 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-//        findViewById<RecyclerView>(R.id.my_list).layoutManager =
-//            LinearLayoutManager(
-//            this,
-//            RecyclerView.HORIZONTAL,
-//            false
-//        )
-
         findViewById<RecyclerView>(R.id.my_list).layoutManager =
-            GridLayoutManager(
+            LinearLayoutManager(
             this,
-            3,
-            RecyclerView.HORIZONTAL,
-            true)
+            RecyclerView.VERTICAL,
+            false
+        )
 
-        val adapter = JustTextAdapter()
+//        findViewById<RecyclerView>(R.id.my_list).layoutManager =
+//            GridLayoutManager(
+//            this,
+//            3,
+//            RecyclerView.HORIZONTAL,
+//            true)
+
+//        val adapter = JustTextAdapter()
+        val adapter = ComplexAdapter()
 
         findViewById<RecyclerView>(R.id.my_list).adapter = adapter
 
