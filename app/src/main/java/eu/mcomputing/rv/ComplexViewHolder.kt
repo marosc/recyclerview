@@ -9,11 +9,11 @@ import com.google.android.material.button.MaterialButton
 
 class ComplexViewHolder private constructor(itemView: View) :
     RecyclerView.ViewHolder(itemView){
-    fun bind(item: String){
+    fun bind(item: MarsItem){
         (itemView.findViewById(R.id.my_text) as TextView).text =
-            "Text "+item
+            "Pozemok "+item.id+" cena: "+item.price
         (itemView.findViewById(R.id.my_button) as MaterialButton).text =
-            "Button "+item
+            if (item.type.compareTo("buy")==0) "Buy" else "Rent"
 
     }
 

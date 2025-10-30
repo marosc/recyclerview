@@ -1,13 +1,16 @@
 package eu.mcomputing.rv
 
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 
 class ComplexAdapter : RecyclerView.Adapter<ComplexViewHolder>() {
-    val data = mutableListOf<String>()
+    private var items: List<MarsItem> = mutableListOf()
+
+    fun getItems() = items
 
     override fun getItemCount(): Int {
-        return data.size
+        return items.size
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ComplexViewHolder {
@@ -15,7 +18,15 @@ class ComplexAdapter : RecyclerView.Adapter<ComplexViewHolder>() {
     }
 
     override fun onBindViewHolder(holder: ComplexViewHolder, position: Int) {
-        val item = data[position]
+        val item = items[position]
         holder.bind(item)
+    }
+
+    fun updateItems(newItems: List<MarsItem>) {
+        val diffCallback = ItemDiffCallback(items, newItems)
+        val diffResult = DiffUtil.calculateDiff(diffCallback)
+
+        items = newItems
+        diffResult.dispatchUpdatesTo(this)
     }
 }
