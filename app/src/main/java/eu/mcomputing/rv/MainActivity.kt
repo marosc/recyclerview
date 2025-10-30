@@ -2,6 +2,8 @@ package eu.mcomputing.rv
 
 import android.os.Bundle
 import android.util.Log
+import android.widget.Button
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -58,11 +60,22 @@ class MainActivity : AppCompatActivity() {
                 it.forEach {
                     Log.d("z_internetu","je mars "+it.toString())
                 }
-                adapter.updateItems(it.map { MarsItem(it.id,it.img_src,it.price, it.type) })
+//                adapter.updateItems(it.map { MarsItem(it.id,it.img_src,it.price, it.type) })
             }
         }
 
         viewModel.loadMars(this)
 
+        findViewById<TextView>(R.id.hello).setOnClickListener { viewModel.loadMars(it.context) }
+
+        viewModel.getDbItems(this).observe(this){
+            it?.let {
+                it.forEach {
+                    Log.d("z_db","je mars "+it.toString())
+                }
+                adapter.updateItems(it)
+            }
+
+        }
     }
 }
